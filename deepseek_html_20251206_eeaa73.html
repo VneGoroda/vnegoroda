@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Премиальный коттедж с бассейном и сауной | Вне Города</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c5530;
+            --secondary-color: #e8f4ea;
+            --accent-color: #B6F2F6;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #4a7c59);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 80px;
+        }
+
+        /* Property Header */
+        .property-header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary-color);
+            transform: translateX(-5px);
+        }
+
+        .property-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnails {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .thumbnail {
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Property Details */
+        .property-details {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .details-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            border: 2px solid #2c5530;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        /* Description */
+        .description {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .description p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--secondary-color);
+            border-radius: 8px;
+            border: 1px solid #2c5530;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .feature-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Booking Form */
+        .booking-form {
+            position: sticky;
+            top: 100px;
+        }
+
+        .price-box {
+            background: var(--accent-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 2px solid #2c5530;
+        }
+
+        .price-label {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: var(--primary-color);
+            opacity: 0.8;
+        }
+
+        .price-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .price-day {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #2c5530;
+        }
+
+        .price-day-type {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .price-day-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #2c5530;
+            border-radius: 8px;
+            background: white;
+            color: #2c5530;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="date"] {
+            border-radius: 0;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 1rem 2rem;
+            border: 2px solid #2c5530;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #9BD9DD;
+            transform: translateY(-2px);
+        }
+
+        /* Reviews */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #2c5530;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .review-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .review-rating {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* Map Section */
+        .map-section {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 400px;
+            border: 2px solid #2c5530;
+        }
+
+        /* Similar Properties */
+        .similar-section {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .similar-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 2px solid #2c5530;
+        }
+
+        .similar-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .similar-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .similar-info {
+            padding: 1.5rem;
+        }
+
+        .similar-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .similar-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .similar-features {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            position: relative;
+            border: 2px solid #2c5530;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .property-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .property-title {
+                font-size: 2rem;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+            
+            .thumbnails {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .thumbnail {
+                height: 80px;
+            }
+            
+            .reviews-grid,
+            .similar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo-container">
+                <!--
+                <img src="путь/к/вашему/логотипу.png" alt="Логотип Вне Города" class="header-logo">
+                -->
+                <div class="logo">Вне Города</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="index.html#properties">Объекты</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Property Header -->
+        <section class="property-header">
+            <a href="index.html" class="back-btn">← Назад к поиску</a>
+            <h1 class="property-title" id="propertyTitle">Премиальный коттедж с бассейном и сауной</h1>
+            <div class="property-location">
+                <span>📍</span>
+                <span>Московская область, 45 км от МКАД</span>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery">
+            <div class="main-image">
+                <img id="mainImage" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.1&auto=format&fit=crop&w=1200&q=80" alt="Главное фото коттеджа">
+            </div>
+            <div class="thumbnails">
+                <div class="thumbnail" onclick="changeMainImage('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.1&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Фото 1">
+                </div>
+                <div class="thumbnail" onclick="changeMainImage('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.1&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Фото 2">
+                </div>
+                <div class="thumbnail" onclick="changeMainImage('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.1&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Фото 3">
+                </div>
+                <div class="thumbnail" onclick="changeMainImage('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.1&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Фото 4">
+                </div>
+                <div class="thumbnail" onclick="changeMainImage('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.1&auto=format&fit=crop&w=1200&q=80')">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.1&auto=format&fit=crop&w=400&q=80" alt="Фото 5">
+                </div>
+            </div>
+        </section>
+
+        <!-- Property Details -->
+        <section class="property-details">
+            <div class="details-left">
+                <!-- Description -->
+                <div class="details-section">
+                    <h2 class="section-title">Описание</h2>
+                    <div class="description">
+                        <p>Роскошный двухэтажный коттедж в сосновом лесу для комфортного отдыха большой компанией. Идеальное место для семейного отдыха, корпоративных мероприятий и праздников с друзьями.</p>
+                        <p>На первом этаже расположена просторная гостиная с камином, современная кухня-столовая, две спальни и санузел. На втором этаже - три спальни с отдельными ванными комнатами. Каждая спальня оборудована телевизором и кондиционером.</p>
+                        <p>На территории: собственный бассейн с подогревом, финская сауна, зона барбекю, детская площадка и охраняемая парковка. Рядом - лесное озеро с пирсом для отдыха.</p>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="details-section">
+                    <h2 class="section-title">Удобства</h2>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">🏊</div>
+                            <div class="feature-name">Бассейн с подогревом</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🧖</div>
+                            <div class="feature-name">Финская сауна</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎱</div>
+                            <div class="feature-name">Бильярдный стол</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚽</div>
+                            <div class="feature-name">Спортплощадка</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔥</div>
+                            <div class="feature-name">Камин</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🍳</div>
+                            <div class="feature-name">Полностью оборудованная кухня</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📶</div>
+                            <div class="feature-name">Бесплатный Wi-Fi</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🅿️</div>
+                            <div class="feature-name">Охраняемая парковка</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">❄️</div>
+                            <div class="feature-name">Кондиционер во всех комнатах</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🧒</div>
+                            <div class="feature-name">Детская площадка</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔥</div>
+                            <div class="feature-name">Зона барбекю</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📺</div>
+                            <div class="feature-name">Телевизоры в спальнях</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- House Rules -->
+                <div class="details-section">
+                    <h2 class="section-title">Правила дома</h2>
+                    <div class="description">
+                        <ul style="padding-left: 1.5rem; color: #444;">
+                            <li>Заезд после 14:00, выезд до 12:00</li>
+                            <li>Максимальное количество гостей: 24 человека</li>
+                            <li>Разрешено с животными (по согласованию)</li>
+                            <li>Запрещено курение внутри помещения</li>
+                            <li>Депозит на время проживания: 15 000 ₽</li>
+                            <li>Тихие часы: с 23:00 до 8:00</li>
+                            <li>Проведение мероприятий согласовывается отдельно</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="details-right">
+                <div class="booking-form">
+                    <div class="price-box">
+                        <div class="price-label">Стоимость за ночь</div>
+                        <div class="price" id="propertyPrice">25 000 ₽</div>
+                        <div class="price-period">Минимальное бронирование: 2 ночи</div>
+                        
+                        <div class="price-details">
+                            <div class="price-day">
+                                <div class="price-day-type">В будни</div>
+                                <div class="price-day-amount">22 000 ₽</div>
+                            </div>
+                            <div class="price-day">
+                                <div class="price-day-type">В выходные</div>
+                                <div class="price-day-amount">28 000 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details-section">
+                        <h2 class="section-title">Бронирование</h2>
+                        <form id="propertyBookingForm">
+                            <div class="form-group">
+                                <label class="form-label">Дата заезда</label>
+                                <input type="date" class="form-input" id="checkinDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Дата выезда</label>
+                                <input type="date" class="form-input" id="checkoutDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Количество гостей</label>
+                                <select class="form-select" id="propertyGuests" required>
+                                    <option value="">Выберите количество</option>
+                                    <option value="1-4">1-4</option>
+                                    <option value="5-8">5-8</option>
+                                    <option value="9-12">9-12</option>
+                                    <option value="13-16">13-16</option>
+                                    <option value="17-20">17-20</option>
+                                    <option value="21-24">21-24</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Имя</label>
+                                <input type="text" class="form-input" placeholder="Ваше имя" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Телефон</label>
+                                <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" placeholder="your@email.com" required>
+                            </div>
+                            
+                            <button type="submit" class="btn">Забронировать</button>
+                        </form>
+                        
+                        <div style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                            Бронирование подтверждается после предоплаты 30%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="reviews-section">
+            <h2 class="section-title">Отзывы гостей</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-name">Анна Иванова</div>
+                        <div class="review-date">15 марта 2024</div>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <div class="review-text">
+                        Отдыхали семьей с детьми. Все очень понравилось! Особенно дети оценили бассейн и площадку. 
+                        Дом чистый, уютный, все необходимое есть. Хозяева отзывчивые. Обязательно вернемся!
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-name">Дмитрий Петров</div>
+                        <div class="review-date">2 марта 2024</div>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <div class="review-text">
+                        Провели корпоратив на 20 человек. Огромная территория, отличная баня, бассейн с подогревом даже в марте. 
+                        Кухня полностью оборудована, гриль-зона супер! Рекомендую для больших компаний.
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-name">Ольга Смирнова</div>
+                        <div class="review-date">20 февраля 2024</div>
+                    </div>
+                    <div class="review-rating">★★★★☆</div>
+                    <div class="review-text">
+                        Очень красивое место, сосновый лес, чистый воздух. Дом просторный, удобные кровати. 
+                        Единственное - в выходные цена выше, но это ожидаемо. В целом очень довольны отдыхом.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map -->
+        <section class="map-section">
+            <h2 class="section-title">Расположение</h2>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.157686296504!2d37.61842331593059!3d55.75393098055354!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5a7e436d1d%3A0x3b9c1f8c9c6b5d2c!2sMoscow%2C%20Russia!5e0!3m2!1sen!2s!4v1648123456789!5m2!1sen!2s" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+            <div style="margin-top: 1rem; color: #666;">
+                <p>📍 <strong>45 км от МКАД по Новорижскому шоссе</strong></p>
+                <p>🚗 Бесплатная парковка на территории</p>
+                <p>🏪 Ближайший магазин: 3 км</p>
+                <p>🌲 Находится в сосновом лесу, рядом озеро</p>
+            </div>
+        </section>
+
+        <!-- Similar Properties -->
+        <section class="similar-section">
+            <h2 class="section-title">Похожие объекты</h2>
+            <div class="similar-grid">
+                <div class="similar-card" onclick="window.location.href='property2.html'">
+                    <div class="similar-image" style="background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="similar-info">
+                        <h3 class="similar-title">Уютный дом у озера с баней</h3>
+                        <div class="similar-price">от 15 000 ₽/ночь</div>
+                        <div class="similar-features">
+                            <span>🏠 4 спальни</span>
+                            <span>👥 12 гостей</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="similar-card" onclick="window.location.href='property3.html'">
+                    <div class="similar-image" style="background-image: url('https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="similar-info">
+                        <h3 class="similar-title">Современный коттедж с камином</h3>
+                        <div class="similar-price">от 18 000 ₽/ночь</div>
+                        <div class="similar-features">
+                            <span>🏠 5 спален</span>
+                            <span>👥 14 гостей</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="similar-card" onclick="window.location.href='property4.html'">
+                    <div class="similar-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-043cd7c5d7eb?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="similar-info">
+                        <h3 class="similar-title">Вип-коттедж с баней и купелью</h3>
+                        <div class="similar-price">от 32 000 ₽/ночь</div>
+                        <div class="similar-features">
+                            <span>🏠 8 спален</span>
+                            <span>👥 30 гостей</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">Вне Города</div>
+                <p>Загородная недвижимость для вашего идеального отдыха</p>
+            </div>
+            <div>
+                <h3>Контакты</h3>
+                <p>Телефон: +7 (495) 123-45-67</p>
+                <p>Email: info@vnegoroda.ru</p>
+            </div>
+            <div>
+                <h3>Быстрые ссылки</h3>
+                <p><a href="index.html" style="color: white;">Главная</a></p>
+                <p><a href="index.html#properties" style="color: white;">Объекты</a></p>
+                <p><a href="index.html#about" style="color: white;">О нас</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Бронирование подтверждено!</h2>
+            <p style="margin: 1.5rem 0;">Мы свяжемся с вами в ближайшее время для подтверждения деталей.</p>
+            <button class="btn" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // Change main image in gallery
+        function changeMainImage(src) {
+            document.getElementById('mainImage').src = src;
+        }
+
+        // Date validation for booking form
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkinDate').min = today;
+        
+        document.getElementById('checkinDate').addEventListener('change', function() {
+            const checkin = this.value;
+            document.getElementById('checkoutDate').min = checkin;
+            
+            // Calculate price based on dates
+            calculatePrice();
+        });
+
+        document.getElementById('checkoutDate').addEventListener('change', function() {
+            calculatePrice();
+        });
+
+        // Calculate price based on dates
+        function calculatePrice() {
+            const checkin = document.getElementById('checkinDate').value;
+            const checkout = document.getElementById('checkoutDate').value;
+            
+            if (checkin && checkout) {
+                const checkinDate = new Date(checkin);
+                const checkoutDate = new Date(checkout);
+                
+                // Count weekdays and weekends
+                let weekdays = 0;
+                let weekends = 0;
+                let currentDate = new Date(checkinDate);
+                
+                while (currentDate < checkoutDate) {
+                    const day = currentDate.getDay();
+                    if

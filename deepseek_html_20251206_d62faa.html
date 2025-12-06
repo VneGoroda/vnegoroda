@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вне Города - Аренда загородной недвижимости</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c5530;
+            --secondary-color: #e8f4ea;
+            --accent-color: #B6F2F6;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #4a7c59);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* МЕСТО ДЛЯ ЛОГОТИПА В ШАПКЕ */
+        .header-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .brand-accent {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Обновленный поисковый блок с цветом #e8f4ea */
+        .search-box {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            display: inline-block;
+        }
+
+        .search-form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Единый стиль для ВСЕХ полей ввода */
+        .search-input, .search-select, .select-box {
+            padding: 0.8rem 1rem;
+            border: 2px solid #2c5530;
+            border-radius: 8px;
+            min-width: 180px;
+            background: white;
+            color: #2c5530;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        .search-input:focus, .search-select:focus, .select-box:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* Для поля "Бюджет до" */
+        .budget-input {
+            font-family: monospace;
+        }
+
+        /* Календарь - без скругления */
+        input[type="date"] {
+            border-radius: 0 !important;
+            color: #2c5530 !important;
+            font-family: Arial, sans-serif;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(27%) sepia(15%) saturate(1000%) hue-rotate(80deg) brightness(90%);
+        }
+
+        .btn {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            border: 2px solid #2c5530;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #9BD9DD;
+        }
+
+        /* Properties Section - карусель */
+        .properties {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 0 50px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.5s ease-in-out;
+            padding: 1rem 0;
+        }
+
+        .property-card {
+            background: var(--text-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            min-width: 350px;
+            flex-shrink: 0;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .property-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-price {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        .book-btn-container {
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        /* Кнопки навигации карусели */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: #4a7c59;
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--secondary-color);
+            padding: 5rem 2rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: var(--primary-color);
+            opacity: 0.8;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Мультиселект для особенностей */
+        .multiselect {
+            position: relative;
+            min-width: 180px;
+        }
+
+        .select-box {
+            border: 2px solid #2c5530;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            background: white;
+            cursor: pointer;
+            min-height: 45px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem;
+            color: #2c5530;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .selected-item {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            white-space: nowrap;
+        }
+
+        .selected-item .remove {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #2c5530;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            margin-top: 0.2rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .dropdown.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2c5530;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: var(--secondary-color);
+        }
+
+        .dropdown-item input[type="checkbox"] {
+            margin-right: 0.5rem;
+            accent-color: #2c5530;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .search-row {
+                flex-direction: column;
+            }
+            
+            .search-input, .search-select, .multiselect {
+                min-width: 100%;
+                max-width: 100%;
+            }
+            
+            .property-card {
+                min-width: 300px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .carousel-container {
+                padding: 0 30px;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo-container">
+                <!--
+                <img src="путь/к/вашему/логотипу.png" alt="Логотип Вне Города" class="header-logo">
+                -->
+                <div class="logo">Вне Города</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#properties">Объекты</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>
+                <div>Недвижимость <span class="brand-accent">Вне Города</span></div>
+                <div style="font-size: 2.5rem; margin-top: 0.5rem;">для Вашего идеального отдыха</div>
+            </h1>
+            <p>Найдите идеальное место для отдыха с семьей и друзьями</p>
+            <div class="search-box">
+                <div class="search-form-container">
+                    <!-- Верхняя строка: Город, Название, Особенности -->
+                    <div class="search-row">
+                        <!-- Город - на первом месте -->
+                        <select id="city" class="search-select">
+                            <option value="">Город</option>
+                            <option value="moscow">Москва</option>
+                            <option value="petersburg">Санкт-Петербург</option>
+                            <option value="sochi">Сочи</option>
+                        </select>
+                        
+                        <!-- Название - строка поиска -->
+                        <input type="text" id="propertyName" placeholder="Название..." class="search-input">
+                        
+                        <!-- Особенности - мультиселект -->
+                        <div class="multiselect">
+                            <div class="select-box" id="featuresSelect" onclick="toggleDropdown(event)">
+                                <span style="color: #2c5530; opacity: 0.7;">Особенности...</span>
+                            </div>
+                            <div class="dropdown" id="featuresDropdown">
+                                <!-- Пункты будут заполнены JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Нижняя строка: Даты, гости, бюджет -->
+                    <div class="search-row">
+                        <!-- Календарь без скругления -->
+                        <input type="date" id="checkin" placeholder="Заезд" class="search-input">
+                        <input type="date" id="checkout" placeholder="Выезд" class="search-input">
+                        
+                        <!-- Количество гостей - только цифры -->
+                        <select id="guests" class="search-select">
+                            <option value="">Количество гостей</option>
+                            <option value="1-4">1-4</option>
+                            <option value="5-9">5-9</option>
+                            <option value="10-25">10-25</option>
+                            <option value="25-50">25-50</option>
+                            <option value="50+">50+</option>
+                        </select>
+                        
+                        <input type="text" id="budget" class="search-input budget-input" placeholder="Бюджет до..." 
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        
+                        <button class="btn" onclick="searchProperties()">Найти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section с каруселью -->
+    <section class="properties" id="properties">
+        <h2 class="section-title">Популярные объекты</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Карточки будут загружены JavaScript -->
+            </div>
+            <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏠</div>
+                <h3>Проверенные объекты</h3>
+                <p>Все коттеджи лично проверены нами</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Высокий рейтинг</h3>
+                <p>Более 95% гостей рекомендуют наши объекты</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Безопасная оплата</h3>
+                <p>Гарантия возврата средств при отмене</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>Поддержка 24/7</h3>
+                <p>Круглосуточная поддержка гостей</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo-container">
+                    <!--
+                    <img src="путь/к/вашему/логотипу.png" alt="Логотип Вне Города" class="footer-logo-img">
+                    -->
+                    <div class="footer-logo">Вне Города</div>
+                </div>
+                <p>Загородная недвижимость для вашего идеального отдыха</p>
+            </div>
+            <div>
+                <h3>Контакты</h3>
+                <p>Телефон: +7 (495) 123-45-67</p>
+                <p>Email: info@vnegoroda.ru</p>
+            </div>
+            <div>
+                <h3>Быстрые ссылки</h3>
+                <p><a href="#home" style="color: white;">Главная</a></p>
+                <p><a href="#properties" style="color: white;">Объекты</a></p>
+                <p><a href="#about" style="color: white;">О нас</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Бронирование</h2>
+            <form id="bookingForm">
+                <input type="text" placeholder="Имя" required>
+                <input type="tel" placeholder="Телефон" required>
+                <input type="email" placeholder="Email" required>
+                <input type="date" placeholder="Заезд" required>
+                <input type="date" placeholder="Выезд" required>
+                <button type="submit" class="btn">Забронировать</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Список особенностей для фильтра (без иконок)
+        const featuresList = [
+            { id: 'pool', name: 'Бассейн' },
+            { id: 'sauna', name: 'Баня' },
+            { id: 'party', name: 'Для вечеринок' },
+            { id: 'bath', name: 'Купель' },
+            { id: 'gazebo', name: 'Беседка' },
+            { id: 'billiards', name: 'Бильярд' },
+            { id: 'playground', name: 'Детская площадка' },
+            { id: 'photozone', name: 'Фотозона' },
+            { id: 'infrastructure', name: 'Инфраструктура' },
+            { id: 'design', name: 'Современный дизайн' }
+        ];
+
+        // Иконки для особенностей в карточках
+        const featureIcons = {
+            'Бассейн': '🏊',
+            'Сауна': '🧖',
+            'Баня': '🧖',
+            'Бильярд': '🎱',
+            'Спортплощадка': '⚽',
+            'Озеро': '🌊',
+            'Мангал': '🔥',
+            'Рыбалка': '🎣',
+            'Камин': '🔥',
+            'Терраса': '🏡',
+            'BBQ': '🔥',
+            'Джакузи': '🛁',
+            'Wi-Fi': '📶',
+            'Парковка': '🅿️',
+            'Кондиционер': '❄️',
+            'Кухня': '🍳',
+            'Гриль': '🍖',
+            'Теннис': '🎾',
+            'Барбекю': '🔥'
+        };
+
+        // 10 объектов в стиле первой версии
+        const properties = [
+            {
+                id: 1,
+                title: "Премиальный коттедж с бассейном и сауной",
+                price: "от 25000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 7,
+                guests: 24,
+                features: ["Бассейн", "Сауна", "Бильярд", "Спортплощадка"],
+                page: "property1.html"
+            },
+            {
+                id: 2,
+                title: "Уютный дом у озера с баней",
+                price: "от 15000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 4,
+                guests: 12,
+                features: ["Озеро", "Баня", "Мангал", "Рыбалка"],
+                page: "property2.html"
+            },
+            {
+                id: 3,
+                title: "Современный коттедж с камином",
+                price: "от 18000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 5,
+                guests: 14,
+                features: ["Камин", "Терраса", "BBQ", "Джакузи"],
+                page: "property3.html"
+            },
+            {
+                id: 4,
+                title: "Вип-коттедж с баней и купелью",
+                price: "от 32000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1600585154340-043cd7c5d7eb?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 8,
+                guests: 30,
+                features: ["Купель", "Баня", "Бильярд", "Гриль"],
+                page: "property4.html"
+            },
+            {
+                id: 5,
+                title: "Коттедж с детской площадкой",
+                price: "от 12000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 4,
+                guests: 10,
+                features: ["Детская площадка", "Беседка", "Мангал", "Парковка"],
+                page: "property5.html"
+            },
+            {
+                id: 6,
+                title: "Лесной домик для вечеринок",
+                price: "от 20000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 6,
+                guests: 20,
+                features: ["Для вечеринок", "Барбекю", "Терраса", "Wi-Fi"],
+                page: "property6.html"
+            },
+            {
+                id: 7,
+                title: "Коттедж с фотозоной и бассейном",
+                price: "от 28000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 5,
+                guests: 16,
+                features: ["Фотозона", "Бассейн", "Кондиционер", "Кухня"],
+                page: "property7.html"
+            },
+            {
+                id: 8,
+                title: "Дом с современным дизайном",
+                price: "от 22000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 4,
+                guests: 12,
+                features: ["Современный дизайн", "Терраса", "Камин", "Wi-Fi"],
+                page: "property8.html"
+            },
+            {
+                id: 9,
+                title: "Коттедж с инфраструктурой",
+                price: "от 19000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 5,
+                guests: 15,
+                features: ["Инфраструктура", "Парковка", "Мангал", "Беседка"],
+                page: "property9.html"
+            },
+            {
+                id: 10,
+                title: "Люкс-коттедж с теннисным кортом",
+                price: "от 35000 ₽/ночь",
+                image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.1&auto=format&fit=crop&w=800&q=80",
+                beds: 9,
+                guests: 35,
+                features: ["Теннис", "Бассейн", "Сауна", "Бильярд"],
+                page: "property10.html"
+            }
+        ];
+
+        let selectedFeatures = [];
+        let currentSlide = 0;
+
+        // Инициализация мультиселекта
+        function initMultiselect() {
+            const dropdown = document.getElementById('featuresDropdown');
+            dropdown.innerHTML = featuresList.map(feature => `
+                <label class="dropdown-item">
+                    <input type="checkbox" value="${feature.id}" 
+                           onchange="updateSelectedFeatures(this, '${feature.name}')">
+                    ${feature.name}
+                </label>
+            `).join('');
+        }
+
+        // Обновление выбранных особенностей
+        function updateSelectedFeatures(checkbox, name) {
+            if (checkbox.checked) {
+                selectedFeatures.push({ id: checkbox.value, name });
+            } else {
+                selectedFeatures = selectedFeatures.filter(f => f.id !== checkbox.value);
+            }
+            updateSelectedDisplay();
+        }
+
+        // Обновление отображения выбранных особенностей
+        function updateSelectedDisplay() {
+            const selectBox = document.getElementById('featuresSelect');
+            if (selectedFeatures.length === 0) {
+                selectBox.innerHTML = '<span style="color: #2c5530; opacity: 0.7;">Особенности...</span>';
+            } else {
+                selectBox.innerHTML = selectedFeatures.map(f => `
+                    <div class="selected-item">
+                        ${f.name}
+                        <span class="remove" onclick="removeFeature('${f.id}', event)">&times;</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Удаление особенности
+        function removeFeature(featureId, event) {
+            event.stopPropagation();
+            selectedFeatures = selectedFeatures.filter(f => f.id !== featureId);
+            const checkbox = document.querySelector(`input[value="${featureId}"]`);
+            if (checkbox) checkbox.checked = false;
+            updateSelectedDisplay();
+        }
+
+        // Переключение выпадающего списка
+        function toggleDropdown(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('featuresDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Закрытие выпадающего списка при клике вне его
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('featuresDropdown');
+            const selectBox = document.getElementById('featuresSelect');
+            if (!selectBox.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Навигация карусели
+        function moveCarousel(direction) {
+            const track = document.getElementById('carouselTrack');
+            const cardWidth = 350 + 32; // ширина карточки + gap
+            const visibleCards = Math.floor(track.parentElement.clientWidth / cardWidth);
+            const maxSlide = Math.max(0, properties.length - visibleCards);
+            
+            currentSlide += direction;
+            
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide > maxSlide) currentSlide = maxSlide;
+            
+            track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+        }
+
+        // Load properties - ФИКСИРОВАННАЯ ФУНКЦИЯ
+        function loadProperties() {
+            const track = document.getElementById('carouselTrack');
+            
+            // Очищаем трек перед загрузкой
+            track.innerHTML = '';
+            
+            // Добавляем каждую карточку
+            properties.forEach(property => {
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                card.onclick = () => openPropertyPage(property.id);
+                
+                card.innerHTML = `
+                    <div class="property-image" style="background-image: url('${property.image}')"></div>
+                    <div class="property-info">
+                        <h3>${property.title}</h3>
+                        <div class="property-price">${property.price}</div>
+                        <div class="property-features">
+                            <span>🏠 ${property.beds} спален</span>
+                            <span>👥 до ${property.guests} гостей</span>
+                        </div>
+                        <div class="property-features">
+                            ${property.features.map(feat => `
+                                <span>${featureIcons[feat] || '✅'} ${feat}</span>
+                            `).join('')}
+                        </div>
+                        <div class="book-btn-container">
+                            <button class="btn" onclick="event.stopPropagation(); openBooking(${property.id})">Забронировать</button>
+                        </div>
+                    </div>
+                `;
+                
+                track.appendChild(card);
+            });
+        }
+
+        // Функция для перехода на страницу коттеджа
+        function openPropertyPage(propertyId) {
+            const property = properties.find(p => p.id === propertyId);
+            if (property && property.page) {
+                window.location.href = property.page;
+            } else {
+                alert(`Переход на страницу коттеджа "${property.title}"\n\nЗдесь будет детальная информация:\n- Фотогалерея\n- Подробное описание\n- Все удобства\n- Отзывы гостей\n- Карта расположения\n- Календарь бронирования`);
+            }
+        }
+
+        // Search function
+        function searchProperties() {
+            const name = document.getElementById('propertyName').value;
+            const city = document.getElementById('city').value;
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').value;
+            const budget = document.getElementById('budget').value;
+            
+            let message = 'Параметры поиска:\n';
+            if (name) message += `Название: ${name}\n`;
+            if (city) message += `Город: ${document.getElementById('city').options[document.getElementById('city').selectedIndex].text}\n`;
+            if (selectedFeatures.length > 0) {
+                message += `Особенности: ${selectedFeatures.map(f => f.name).join(', ')}\n`;
+            }
+            if (checkin) message += `Заезд: ${checkin}\n`;
+            if (checkout) message += `Выезд: ${checkout}\n`;
+            if (guests) message += `Гости: ${
